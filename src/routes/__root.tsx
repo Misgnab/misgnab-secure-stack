@@ -163,7 +163,7 @@ function RootComponent() {
         <footer className="border-t border-border/70 bg-surface py-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
             <p>© {new Date().getFullYear()} Misgnab Gebru · Full Stack & DevSecOps Engineer</p>
-            <p className="font-mono text-xs">Adigrat University · GPA 3.61 / 4.00</p>
+            <p className="font-mono text-xs">Adigrat University ’24 · GPA 3.61 / 4.00</p>
           </div>
         </footer>
       </div>

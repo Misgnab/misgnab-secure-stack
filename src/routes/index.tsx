@@ -116,7 +116,9 @@ function Index() {
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted-foreground">university</dt>
-                  <dd className="text-right text-foreground">{EDUCATION.institution}</dd>
+                  <dd className="text-right text-foreground">
+                    {EDUCATION.institution} ({EDUCATION.graduationYear})
+                  </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <dt className="text-muted-foreground">gpa</dt>
@@ -221,7 +223,9 @@ function Index() {
               <span className="font-mono text-xs uppercase tracking-wider">Academic Foundation</span>
             </div>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{EDUCATION.institution}</h2>
-            <p className="mt-2 text-lg text-muted-foreground">{EDUCATION.degree}</p>
+            <p className="mt-2 text-lg text-muted-foreground">
+              {EDUCATION.degree} · Class of {EDUCATION.graduationYear}
+            </p>
           </div>
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border/70 pb-5">
@@ -253,20 +257,20 @@ function Index() {
             </p>
             <div className="mt-6 space-y-3 text-sm">
               <a
-                href="mailto:misgnab.gebru@example.com"
+                href="mailto:gebrumisgna@gmail.com"
                 className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary"
               >
                 <Mail className="h-4 w-4 text-primary" />
-                misgnab.gebru@example.com
+                gebrumisgna@gmail.com
               </a>
               <a
-                href="https://github.com/misgnab-gebru"
+                href="https://github.com/Misgnab"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary"
               >
                 <Github className="h-4 w-4 text-primary" />
-                github.com/misgnab-gebru
+                github.com/Misgnab
               </a>
               <a
                 href="https://linkedin.com/in/misgnab-gebru"
@@ -275,7 +279,7 @@ function Index() {
                 className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary"
               >
                 <Linkedin className="h-4 w-4 text-primary" />
-                linkedin.com/in/misgnab-gebru
+                in/Misgnab Gebru
               </a>
             </div>
           </div>

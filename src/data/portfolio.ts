@@ -69,10 +69,11 @@ export const PROJECTS: ProjectItem[] = [
 export const EDUCATION = {
   institution: "Adigrat University",
   degree: "Bachelor of Science in Computer Science & Engineering",
+  graduationYear: "2024",
   gpa: "3.61",
   scale: "4.00",
   highlights: [
-    "Graduated with strong academic standing (CGPA 3.61 / 4.00)",
+    "Graduated in 2024 with strong academic standing (CGPA 3.61 / 4.00)",
     "Focus in Distributed Systems, Network Security, and Software Architecture",
     "Capstone work centered on secure web systems and automated deployment workflows",
   ],
