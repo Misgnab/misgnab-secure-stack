@@ -8,7 +8,14 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import type { User } from "@supabase/supabase-js";
+import { LogOut } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { AccountContext } from "@/components/account-context";
+import { Button } from "@/components/ui/button";
+import { Toaster } from "@/components/ui/sonner";
+import { toast } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -133,9 +140,41 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [recovery, setRecovery] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  useEffect(() => {
+    let active = true;
+    if (new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery') setRecovery(true);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') setRecovery(true);
+      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED' && event !== 'PASSWORD_RECOVERY') return;
+      setUser(session?.user ?? null);
+      setLoading(false);
+      if (event === 'SIGNED_OUT') setRecovery(false);
+      void router.invalidate();
+      if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
+    });
+    void supabase.auth.getUser().then(({ data }) => { if (active) { setUser(data.user); setLoading(false); } });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, [queryClient, router]);
+  async function signOut() {
+    setSigningOut(true);
+    try {
+      await queryClient.cancelQueries();
+      queryClient.clear();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      await router.navigate({ to: '/auth', replace: true });
+    } catch { toast.error('Could not sign out. Please try again.'); }
+    finally { setSigningOut(false); }
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
+      <AccountContext.Provider value={{ user, loading, recovery }}>
       <div className="flex min-h-screen flex-col bg-background text-foreground">
         <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -143,18 +182,18 @@ function RootComponent() {
               <span className="h-2.5 w-2.5 rounded-full bg-primary" aria-hidden="true" />
               <span>Misgnab Gebru</span>
             </Link>
-            <nav className="hidden items-center gap-7 text-sm text-muted-foreground sm:flex">
-              <a href="#expertise" className="transition-colors hover:text-foreground">Expertise</a>
-              <a href="#projects" className="transition-colors hover:text-foreground">Projects</a>
-              <a href="#education" className="transition-colors hover:text-foreground">Education</a>
-              <a href="#contact" className="transition-colors hover:text-foreground">Contact</a>
+            <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
+              <a href="/#expertise" className="transition-colors hover:text-foreground">Expertise</a>
+              <a href="/#projects" className="transition-colors hover:text-foreground">Projects</a>
+              <a href="/#education" className="transition-colors hover:text-foreground">Education</a>
+              <a href="/#contact" className="transition-colors hover:text-foreground">Contact</a>
             </nav>
-            <a
-              href="#contact"
+            {user ? <div className="flex items-center gap-2"><Button asChild variant="outline" size="sm"><Link to="/manage-projects">Projects</Link></Button><Button variant="ghost" size="icon" title="Sign out" aria-label="Sign out" disabled={signingOut} onClick={() => void signOut()}><LogOut /></Button></div> : <a
+              href="/#contact"
               className="rounded-md bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               Hire Me
-            </a>
+            </a>}
           </div>
         </header>
         <main className="flex-1">
@@ -164,9 +203,12 @@ function RootComponent() {
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
             <p>© {new Date().getFullYear()} Misgnab Gebru · Full Stack & DevSecOps Engineer</p>
             <p className="font-mono text-xs">Adigrat University ’24 · GPA 3.61 / 4.00</p>
+            <Button asChild variant="link" size="sm"><Link to={user ? '/manage-projects' : '/auth'}>{user ? 'Manage projects' : 'Owner access'}</Link></Button>
           </div>
         </footer>
       </div>
+      <Toaster />
+      </AccountContext.Provider>
     </QueryClientProvider>
   );
 }

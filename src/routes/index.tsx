@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -10,9 +11,13 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react";
-import { CAPABILITIES, EDUCATION, PROJECTS } from "@/data/portfolio";
+import { CAPABILITIES, EDUCATION } from "@/data/portfolio";
+import { publishedProjectsOptions } from "@/lib/projects";
+import { ProjectMedia } from "@/components/project-media";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publishedProjectsOptions),
   head: () => ({
     meta: [
       { title: "Misgnab Gebru — Full Stack & DevSecOps Engineer" },
@@ -35,6 +40,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { data: projects } = useSuspenseQuery(publishedProjectsOptions);
   const [filter, setFilter] = useState<"All" | "Full Stack" | "DevSecOps">("All");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -43,7 +49,7 @@ function Index() {
   const [submitted, setSubmitted] = useState(false);
 
   const visibleProjects =
-    filter === "All" ? PROJECTS : PROJECTS.filter((project) => project.category === filter);
+    filter === "All" ? projects : projects.filter((project) => project.category === filter);
 
   function handleContactSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -174,10 +180,11 @@ function Index() {
             </div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
               {(["All", "Full Stack", "DevSecOps"] as const).map((tab) => (
-                <button
+                <Button
                   key={tab}
                   type="button"
                   onClick={() => setFilter(tab)}
+                  aria-pressed={filter === tab}
                   className={`rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     filter === tab
                       ? "bg-primary text-primary-foreground"
@@ -185,7 +192,7 @@ function Index() {
                   }`}
                 >
                   {tab}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -194,13 +201,14 @@ function Index() {
             {visibleProjects.map((project) => (
               <article key={project.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-6">
                 <div>
+                  <ProjectMedia media={project.project_media} />
                   <span className="font-mono text-xs text-primary">{project.category}</span>
                   <h3 className="mt-2 text-xl font-semibold text-foreground">{project.title}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                  <p className="mt-4 flex items-start gap-2 rounded-lg border border-primary/25 bg-primary/10 p-3 text-xs text-foreground">
+                  {project.security_highlight && <p className="mt-4 flex items-start gap-2 rounded-lg border border-primary/25 bg-primary/10 p-3 text-xs text-foreground">
                     <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>{project.securityHighlight}</span>
-                  </p>
+                    <span>{project.security_highlight}</span>
+                  </p>}
                 </div>
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
@@ -212,6 +220,7 @@ function Index() {
               </article>
             ))}
           </div>
+          {visibleProjects.length === 0 && <p className="mt-10 text-sm text-muted-foreground">No published projects in this category yet.</p>}
         </div>
       </section>
 

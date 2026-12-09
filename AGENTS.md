@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio management
+- Use database-backed projects as the public portfolio source; never fall back to static samples because deleted projects would reappear.
+- Keep owner privileges in protected role rows assigned only after verified-email allowlist matching; browser state never authorizes writes.
+- Keep project media in a private bucket with owner write access and published-project read policies; signed URLs expire and must be refreshed.
+- Keep the root auth subscriber as the sole session listener; protected loaders use the pathless authenticated layout and database RLS enforces writes.
