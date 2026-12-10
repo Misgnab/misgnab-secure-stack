@@ -17,7 +17,7 @@ export const listPublishedProjects = createServerFn({ method: 'GET' }).handler(a
       return fetch(input, { ...init, headers });
     } },
   });
-  const { data, error } = await client.from('projects').select('*, project_media(*)').eq('published', true).order('created_at', { ascending: true });
+  const { data, error } = await client.from('projects').select('*, project_media(*)').eq('published', true).order('created_at', { ascending: true }).limit(1000);
   if (error) throw new Error('Projects could not be loaded. Please try again.');
   return Promise.all(data.map(async (project) => ({ ...project, project_media: await Promise.all(project.project_media.map(async (media) => {
     const signed = await client.storage.from('project-media').createSignedUrl(media.path, 3600);

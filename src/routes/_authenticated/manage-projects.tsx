@@ -7,6 +7,7 @@ import { managedProjectsOptions } from '@/lib/projects';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { ProjectEditor } from '@/components/project-editor';
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel } from '@/components/ui/alert-dialog';
 export const Route = createFileRoute('/_authenticated/manage-projects')({
   head: () => ({ meta: [{ title: 'Manage Projects — Misgnab Gebru' }, { name: 'description', content: 'Private project and media editor for Misgnab Gebru.' }, { property: 'og:title', content: 'Manage Projects — Misgnab Gebru' }, { property: 'og:description', content: 'Private owner-only portfolio workspace.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }, { name: 'robots', content: 'noindex, nofollow' }] }),
   loader: ({ context }) => context.queryClient.ensureQueryData(managedProjectsOptions),
@@ -45,6 +46,6 @@ function ManageProjects() {
       </div>
       {selectedId && <ProjectEditor key={selectedId} project={selected} onSaved={setSelectedId} onClose={() => setSelectedId(null)} />}
     </div>
-    {deleting && <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/90 px-4" role="presentation"><section role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-description" className="w-full max-w-md rounded-lg border border-border bg-card p-6"><h2 id="delete-title" className="text-xl font-semibold">Delete project?</h2><p id="delete-description" className="mt-3 break-words text-sm text-muted-foreground">“{deleting.title}” and its photo/video attachments will be removed. This cannot be undone.</p><div className="mt-6 flex justify-end gap-3"><Button variant="outline" autoFocus disabled={busy} onClick={() => setDeleteId(null)}>Cancel</Button><Button variant="destructive" disabled={busy} onClick={() => void deleteProject()}><Trash2 />{busy ? 'Deleting…' : 'Delete project'}</Button></div></section></div>}
+    <AlertDialog open={Boolean(deleting)} onOpenChange={open => { if (!open && !busy) setDeleteId(null); }}><AlertDialogContent className="max-w-[calc(100%-2rem)] rounded-lg sm:max-w-md"><AlertDialogTitle>Delete project?</AlertDialogTitle><AlertDialogDescription className="break-words">“{deleting?.title}” and its photo/video attachments will be removed. This cannot be undone.</AlertDialogDescription><AlertDialogFooter><AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel><Button variant="destructive" disabled={busy} onClick={() => void deleteProject()}><Trash2 />{busy ? 'Deleting…' : 'Delete project'}</Button></AlertDialogFooter></AlertDialogContent></AlertDialog>
   </section>;
 }

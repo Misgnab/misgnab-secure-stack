@@ -8,6 +8,13 @@
       "when": 1796797637421,
       "tag": "0000_private_portfolio_projects",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796889051256,
+      "tag": "0001_consolidate_project_access_policies",
+      "breakpoints": true
     }
   ]
 }

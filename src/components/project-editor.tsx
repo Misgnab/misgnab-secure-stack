@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Plus, Save, Trash2, Upload, X, Image, Film } from 'lucide-react';
+import { Save, Trash2, Upload, X, Image, Film } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { projectSchema, validateMedia, MEDIA_TYPES, type PortfolioProject } from '@/lib/project-schema';
