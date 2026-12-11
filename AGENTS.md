@@ -32,5 +32,5 @@ use the editor.
 ## Portfolio management
 - Use database-backed projects as the public portfolio source; never fall back to static samples because deleted projects would reappear.
 - Keep owner privileges in protected role rows assigned only after verified-email allowlist matching; browser state never authorizes writes.
-- Keep project media in a private bucket with owner write access and published-project read policies; signed URLs expire and must be refreshed.
+- Keep project media in a private bucket readable only by the owner; public media URLs are signed server-side for published projects only and expire.
 - Keep the root auth subscriber as the sole session listener; protected loaders use the pathless authenticated layout and database RLS enforces writes.
