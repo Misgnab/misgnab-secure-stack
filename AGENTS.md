@@ -35,3 +35,4 @@ use the editor.
 - Keep project media in a private bucket readable only by the owner; public media URLs are signed server-side for published projects only and expire.
 - Keep the root auth subscriber as the sole session listener; protected loaders use the pathless authenticated layout and database RLS enforces writes.
 - Project editor submissions explicitly choose published or draft status; preserve the current status on implicit submissions so editing never silently changes visibility.
+- Refresh project media queries before signed links expire, and retry failed video loads once with fresh links; this prevents long-open pages from keeping expired playback URLs without creating retry loops.

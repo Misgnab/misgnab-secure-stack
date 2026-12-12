@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { listPublishedProjects } from './projects.functions';
 import type { PortfolioProject } from './project-schema';
 
-export const publishedProjectsOptions = queryOptions({ queryKey: ['projects', 'published'], queryFn: () => listPublishedProjects(), staleTime: 30 * 60 * 1000 });
+export const publishedProjectsOptions = queryOptions({ queryKey: ['projects', 'published'], queryFn: () => listPublishedProjects(), staleTime: 25 * 60 * 1000, refetchInterval: 25 * 60 * 1000 });
 export const managedProjectsOptions = queryOptions({
   queryKey: ['projects', 'managed'],
   queryFn: async () => {
@@ -21,4 +21,5 @@ export const managedProjectsOptions = queryOptions({
     return { isOwner: true, projects };
   },
   staleTime: 0,
+  refetchInterval: 25 * 60 * 1000,
 });
