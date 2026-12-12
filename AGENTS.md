@@ -34,3 +34,4 @@ use the editor.
 - Keep owner privileges in protected role rows assigned only after verified-email allowlist matching; browser state never authorizes writes.
 - Keep project media in a private bucket readable only by the owner; public media URLs are signed server-side for published projects only and expire.
 - Keep the root auth subscriber as the sole session listener; protected loaders use the pathless authenticated layout and database RLS enforces writes.
+- Project editor submissions explicitly choose published or draft status; preserve the current status on implicit submissions so editing never silently changes visibility.

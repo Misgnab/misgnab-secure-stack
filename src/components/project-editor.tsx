@@ -1,31 +1,33 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Save, Trash2, Upload, X, Image, Film } from 'lucide-react';
+import { Save, Trash2, Upload, X, Image, Film, Globe } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { projectSchema, validateMedia, MEDIA_TYPES, type PortfolioProject } from '@/lib/project-schema';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Switch } from '@/components/ui/switch';
 import { ProjectMedia } from './project-media';
 
 type Props = { project: PortfolioProject | null; onSaved: (id: string) => void; onClose: () => void };
 export function ProjectEditor({ project, onSaved, onClose }: Props) {
   const queryClient = useQueryClient();
   const fileInput = useRef<HTMLInputElement>(null);
+  const publishIntent = useRef<boolean | null>(null);
   const [title, setTitle] = useState(project?.title ?? '');
   const [category, setCategory] = useState(project?.category ?? 'Full Stack');
   const [summary, setSummary] = useState(project?.summary ?? '');
   const [security, setSecurity] = useState(project?.security_highlight ?? '');
   const [stack, setStack] = useState(project?.stack.join(', ') ?? '');
-  const [published, setPublished] = useState(project?.published ?? false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
   async function refresh() { await queryClient.invalidateQueries({ queryKey: ['projects'] }); }
-  async function save(event: FormEvent) {
+  async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError('');
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const published = submitter instanceof HTMLButtonElement ? submitter.value === 'published' : publishIntent.current ?? project?.published ?? false;
+    publishIntent.current = null;
     const parsed = projectSchema.safeParse({ title, category, summary, security_highlight: security, stack: stack.split(',').map(t => t.trim()).filter(Boolean), published });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Check your project details.'); return; }
     setBusy(true);
@@ -77,10 +79,13 @@ export function ProjectEditor({ project, onSaved, onClose }: Props) {
         <div><label htmlFor="project-summary" className="mb-2 block text-sm">Description</label><Textarea id="project-summary" required maxLength={4000} rows={5} value={summary} onChange={e => setSummary(e.target.value)} /></div>
         <div><label htmlFor="project-security" className="mb-2 block text-sm">Security highlight</label><Textarea id="project-security" maxLength={1000} rows={2} value={security} onChange={e => setSecurity(e.target.value)} /></div>
         <div><label htmlFor="project-stack" className="mb-2 block text-sm">Technologies</label><Input id="project-stack" placeholder="React, TypeScript, Docker" value={stack} onChange={e => setStack(e.target.value)} /></div>
-        <div className="flex items-center justify-between gap-4 border-y border-border py-4"><label htmlFor="project-published" className="text-sm">Published on portfolio</label><Switch id="project-published" checked={published} onCheckedChange={setPublished} /></div>
+        <div className="flex items-center gap-2 border-y border-border py-4 text-sm"><Globe className="size-4 text-primary" /><span>{project?.published ? 'Published on portfolio' : 'Draft · Only visible to you'}</span></div>
       </fieldset>
       {error && <p role="alert" className="break-words text-sm text-destructive">{error}</p>}
-      <Button type="submit" disabled={busy}><Save />{busy && !progress ? 'Saving…' : published ? 'Save & publish' : 'Save draft'}</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button type="submit" name="visibility" value="published" disabled={busy} onClick={() => { publishIntent.current = true; }}><Globe />{busy && !progress ? 'Saving…' : project?.published ? 'Save changes' : 'Publish project'}</Button>
+        <Button type="submit" name="visibility" value="draft" variant="outline" disabled={busy} onClick={() => { publishIntent.current = false; }}><Save />{project?.published ? 'Move to draft' : 'Save draft'}</Button>
+      </div>
     </form>
     <div className="mt-8 border-t border-border pt-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">Photos & videos</h3><Button variant="outline" disabled={busy || !project} onClick={() => fileInput.current?.click()}><Upload />Upload files</Button></div>

@@ -3,4 +3,5 @@
 - [x] Add sign-in and private project editor with create, update, delete, photo and video upload.
 - [x] Show published projects and media on the public portfolio.
 - [x] Verify access rules and desktop/mobile management flows with a temporary test account.
-- [ ] Owner signs in with the verified owner email; actual-owner login awaits their account setup.
+- [x] Owner signed in and saved a project with an attachment.
+- [x] Replace ambiguous draft saving with explicit publishing and verify photo/video visibility end to end.
