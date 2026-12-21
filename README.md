@@ -1,26 +1,56 @@
-# Misgnab Secure Stack
+# Misgnab Gebru — Portfolio
 
-I want an highly professional, attractive and interesting portfolio website for full stack, devsec ops engineer my name is Misgnab Gebru graduated from adigrat university my GPA 3.61
+Welcome to my personal portfolio. I built this website to introduce myself, share the projects I have worked on, and make it easier for people to connect with me.
 
-This project was built with [Lovable](https://lovable.dev).
+I am a Full Stack and DevSecOps engineer who enjoys building useful, secure, and reliable web applications. I graduated from Adigrat University in 2024 with a GPA of 3.61/4.00. I am currently open to full-time opportunities and selected advisory work.
 
-**Live app**: https://misgnab-secure-stack.lovable.app
+## What you will find
 
-## Build with Lovable
+- An overview of my background and core technical skills
+- A collection of my featured projects, with category filters
+- Project screenshots and videos
+- Details about my education
+- Links to my email, GitHub, and LinkedIn profiles
+- A mobile-friendly layout for visitors on any device
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/59a82686-4882-42d6-babf-ec9b7bf31928).
+## Project management
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+I also built a private project-management area for myself. After signing in with my owner account, I can:
 
-## Development
+- Create new projects
+- Edit and update existing projects
+- Upload screenshots and videos
+- Publish projects or keep them as drafts
+- Delete projects I no longer want to display
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Only published projects appear on the public portfolio. The management area and project-media storage are private.
+
+## Built with
+
+- React and TypeScript
+- TanStack Start
+- Tailwind CSS
+- Lovable Cloud for authentication, project data, and media storage
+
+## Run locally
+
+Clone the repository and install the dependencies:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone <repository-url>
+cd <project-folder>
+npm install
 npm run dev
 ```
+
+## Live website
+
+Visit my portfolio at [misgnab-secure-stack.lovable.app](https://misgnab-secure-stack.lovable.app).
+
+## Contact
+
+- **Email:** [gebrumisgna@gmail.com](mailto:gebrumisgna@gmail.com)
+- **GitHub:** [github.com/Misgnab](https://github.com/Misgnab)
+- **LinkedIn:** [Misgnab Gebru](https://www.linkedin.com/in/misgnab-gebru)
+
+Thank you for visiting my portfolio.
